@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pessoas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Pessoas cadastradas</h1>
+
+    <a href="/">Voltar ao início</a>
+
+    <h2>Cadastrar nova pessoa</h2>
+
+    <form action="/pessoas/cadastrar" method="POST">
+
+        <label>Nome:</label>
+        <input type="text" name="nome" maxlength="50" required>
+        <br><br>
+
+        <label>Idade:</label>
+        <input type="number" name="idade" min="0" required>
+        <br><br>
+
+        <label>Cidade:</label>
+        <input type="text" name="cidade" maxlength="50" required>
+        <br><br>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+    <hr>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Idade</th>
+            <th>Cidade</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for pessoa in pessoas %}
+        <tr>
+            <td>{{ pessoa.id }}</td>
+            <td>{{ pessoa.nome }}</td>
+            <td>{{ pessoa.idade }}</td>
+            <td>{{ pessoa.cidade }}</td>
+            <td>
+                <a href="/pessoas/editar/{{ pessoa.id }}">Editar</a>
+
+                <form action="/pessoas/excluir/{{ pessoa.id }}" method="POST" style="display: inline;">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

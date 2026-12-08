@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar curso</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Editar curso</h1>
+
+    <form method="POST">
+
+        <label>Nome:</label>
+        <input type="text" name="nome" value="{{ curso.nome }}" maxlength="30" required>
+        <br><br>
+
+        <label>Descrição:</label>
+        <input type="text" name="descricao" value="{{ curso.descricao or '' }}">
+        <br><br>
+
+        <label>Carga horária:</label>
+        <input type="number" name="carga" value="{{ curso.carga }}" min="0" required>
+        <br><br>
+
+        <label>Total de aulas:</label>
+        <input type="number" name="totaulas" value="{{ curso.totaulas }}" min="0" required>
+        <br><br>
+
+        <label>Ano:</label>
+        <input type="number" name="ano" value="{{ curso.ano }}" min="1901" max="2155" required>
+        <br><br>
+
+        <button type="submit">Salvar alterações</button>
+
+        <a href="/cursos">Cancelar</a>
+
+    </form>
+
+</body>
+</html>

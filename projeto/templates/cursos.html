@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cursos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Cursos cadastrados</h1>
+
+    <a href="/">Voltar ao início</a>
+
+    <h2>Cadastrar novo curso</h2>
+
+<form action="/cursos/cadastrar" method="POST">
+
+    <label>Nome:</label>
+    <input type="text" name="nome" maxlength="30" required>
+    <br><br>
+
+    <label>Descrição:</label>
+    <input type="text" name="descricao">
+    <br><br>
+
+    <label>Carga horária:</label>
+    <input type="number" name="carga" min="0" required>
+    <br><br>
+
+    <label>Total de aulas:</label>
+    <input type="number" name="totaulas" min="0" required>
+    <br><br>
+
+    <label>Ano:</label>
+    <input type="number" name="ano" min="1901" max="2155" required>
+    <br><br>
+
+    <button type="submit">Cadastrar</button>
+
+</form>
+
+<hr>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Carga horária</th>
+            <th>Total de aulas</th>
+            <th>Ano</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for curso in cursos %}
+        <tr>
+            <td>{{ curso.idcurso }}</td>
+            <td>{{ curso.nome }}</td>
+            <td>{{ curso.descricao }}</td>
+            <td>{{ curso.carga }}</td>
+            <td>{{ curso.totaulas }}</td>
+            <td>{{ curso.ano }}</td>
+            <td>
+    <a href="/cursos/editar/{{ curso.idcurso }}">Editar</a>
+
+    <form action="/cursos/excluir/{{ curso.idcurso }}" method="POST" style="display: inline;">
+        <button type="submit">Excluir</button>
+    </form>
+</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

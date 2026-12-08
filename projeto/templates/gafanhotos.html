@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gafanhotos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Gafanhotos cadastrados</h1>
+
+    <a href="/">Voltar ao início</a>
+
+    <h2>Cadastrar novo gafanhoto</h2>
+
+    <form action="/gafanhotos/cadastrar" method="POST">
+
+        <label>Nome:</label>
+        <input type="text" name="nome" maxlength="30" required>
+        <br><br>
+
+        <label>Profissão:</label>
+        <input type="text" name="profissao" maxlength="30">
+        <br><br>
+
+        <label>Nascimento:</label>
+        <input type="date" name="nascimento" required>
+        <br><br>
+
+        <label>Sexo:</label>
+        <select name="sexo" required>
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+        </select>
+        <br><br>
+
+        <label>Peso:</label>
+        <input type="number" name="peso" step="0.01" min="0" max="999.99" required>
+        <br><br>
+
+        <label>Altura:</label>
+        <input type="number" name="altura" step="0.01" min="0" max="9.99" required>
+        <br><br>
+
+        <label>Nacionalidade:</label>
+        <input type="text" name="nacionalidade" maxlength="30" required>
+        <br><br>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+    <hr>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Profissão</th>
+            <th>Nascimento</th>
+            <th>Sexo</th>
+            <th>Peso</th>
+            <th>Altura</th>
+            <th>Nacionalidade</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for gafanhoto in gafanhotos %}
+        <tr>
+            <td>{{ gafanhoto.id }}</td>
+            <td>{{ gafanhoto.nome }}</td>
+            <td>{{ gafanhoto.profissao }}</td>
+            <td>{{ gafanhoto.nascimento }}</td>
+            <td>{{ gafanhoto.sexo }}</td>
+            <td>{{ gafanhoto.peso }}</td>
+            <td>{{ gafanhoto.altura }}</td>
+            <td>{{ gafanhoto.nacionalidade }}</td>
+            <td>
+                <a href="/gafanhotos/editar/{{ gafanhoto.id }}">Editar</a>
+
+                <form action="/gafanhotos/excluir/{{ gafanhoto.id }}" method="POST" style="display: inline;">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
