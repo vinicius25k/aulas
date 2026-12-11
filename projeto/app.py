@@ -178,13 +178,20 @@ def gafanhotos():
     conexao = conectar(senha)
     cursor = conexao.cursor(dictionary=True)
 
-    cursor.execute("SELECT * FROM gafanhotos")
+    cursor.execute("""
+    SELECT gafanhotos.*, cursos.nome AS nome_curso
+    FROM gafanhotos
+    LEFT JOIN cursos
+    ON gafanhotos.curso = cursos.idcurso
+""")
     registros = cursor.fetchall()
+    cursor.execute("SELECT idcurso, nome FROM cursos")
+    cursos = cursor.fetchall()
 
     cursor.close()
     conexao.close()
 
-    return render_template("gafanhotos.html", gafanhotos=registros)
+    return render_template("gafanhotos.html", gafanhotos=registros, cursos = cursos)
 
 
 @app.route("/gafanhotos/cadastrar", methods=["POST"])
@@ -196,15 +203,16 @@ def cadastrar_gafanhoto():
     peso = request.form["peso"]
     altura = request.form["altura"]
     nacionalidade = request.form["nacionalidade"]
+    curso = request.form["curso"] or None
 
     conexao = conectar(senha)
     cursor = conexao.cursor()
 
     sql = """INSERT INTO gafanhotos
-             (nome, profissao, nascimento, sexo, peso, altura, nacionalidade)
-             VALUES (%s, %s, %s, %s, %s, %s, %s)"""
+             (nome, profissao, nascimento, sexo, peso, altura, nacionalidade, curso)
+             VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"""
 
-    cursor.execute(sql, (nome, profissao, nascimento, sexo, peso, altura, nacionalidade))
+    cursor.execute(sql, (nome, profissao, nascimento, sexo, peso, altura, nacionalidade, curso))
     conexao.commit()
 
     cursor.close()
@@ -226,13 +234,14 @@ def editar_gafanhoto(id):
         peso = request.form["peso"]
         altura = request.form["altura"]
         nacionalidade = request.form["nacionalidade"]
+        curso = request.form["curso"] or None
 
         sql = """UPDATE gafanhotos
-                 SET nome=%s, profissao=%s, nascimento=%s,
-                 sexo=%s, peso=%s, altura=%s, nacionalidade=%s
-                 WHERE id=%s"""
+         SET nome=%s, profissao=%s, nascimento=%s,
+         sexo=%s, peso=%s, altura=%s, nacionalidade=%s, curso=%s
+         WHERE id=%s"""
 
-        cursor.execute(sql, (nome, profissao, nascimento, sexo, peso, altura, nacionalidade, id))
+        cursor.execute(sql, (nome, profissao, nascimento, sexo, peso, altura, nacionalidade, curso, id))
         conexao.commit()
 
         cursor.close()
@@ -242,6 +251,8 @@ def editar_gafanhoto(id):
 
     cursor.execute("SELECT * FROM gafanhotos WHERE id=%s", (id,))
     gafanhoto = cursor.fetchone()
+    cursor.execute("SELECT idcurso, nome FROM cursos")
+    cursos = cursor.fetchall()
 
     cursor.close()
     conexao.close()
@@ -249,7 +260,7 @@ def editar_gafanhoto(id):
     if gafanhoto is None:
         return "Gafanhoto não encontrado", 404
 
-    return render_template("editar_gafanhoto.html", gafanhoto=gafanhoto)
+    return render_template("editar_gafanhoto.html", gafanhoto=gafanhoto, cursos=cursos)
 
 
 @app.route("/gafanhotos/excluir/<int:id>", methods=["POST"])

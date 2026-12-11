@@ -51,7 +51,9 @@ CREATE TABLE `gafanhotos` (
   `peso` decimal(5,2) DEFAULT NULL,
   `altura` decimal(3,2) DEFAULT NULL,
   `nacionalidade` varchar(30) DEFAULT 'Brasil',
-  PRIMARY KEY (`id`)
+  `curso` int DEFAULT NULL,
+PRIMARY KEY (`id`),
+FOREIGN KEY (`curso`) REFERENCES `cursos` (`idcurso`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 

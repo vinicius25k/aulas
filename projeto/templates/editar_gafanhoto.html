@@ -42,6 +42,18 @@
         <input type="text" name="nacionalidade" value="{{ gafanhoto.nacionalidade }}" maxlength="30" required>
         <br><br>
 
+        <label>Curso:</label>
+<select name="curso">
+    <option value="">Sem curso</option>
+
+    {% for curso in cursos %}
+        <option value="{{ curso.idcurso }}"
+            {% if gafanhoto.curso == curso.idcurso %}selected{% endif %}>
+            {{ curso.nome }}
+        </option>
+    {% endfor %}
+</select>
+<br><br>
         <button type="submit">Salvar alterações</button>
 
         <a href="/gafanhotos">Cancelar</a>

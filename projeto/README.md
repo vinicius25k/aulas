@@ -62,3 +62,11 @@ http://127.0.0.1:5000/
 - Exclusão de registros (DELETE).
 
 Essas operações estão disponíveis para as três tabelas do banco de dados.
+
+## Relacionamento entre tabelas
+
+A tabela gafanhotos possui uma chave estrangeira chamada `curso`, que referencia a chave primária `idcurso` da tabela cursos.
+
+O sistema permite selecionar um curso ao cadastrar ou editar um gafanhoto.
+
+Foi utilizado o LEFT JOIN para consultar os gafanhotos e seus respectivos cursos, permitindo também a exibição dos gafanhotos que ainda não possuem um curso associado.

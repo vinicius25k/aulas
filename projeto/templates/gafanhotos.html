@@ -46,6 +46,17 @@
         <input type="text" name="nacionalidade" maxlength="30" required>
         <br><br>
 
+        <label>Curso:</label>
+<select name="curso">
+    <option value="">Sem curso</option>
+
+    {% for curso in cursos %}
+        <option value="{{ curso.idcurso }}">
+            {{ curso.nome }}
+        </option>
+    {% endfor %}
+</select>
+<br><br>
         <button type="submit">Cadastrar</button>
 
     </form>
@@ -62,6 +73,7 @@
             <th>Peso</th>
             <th>Altura</th>
             <th>Nacionalidade</th>
+            <th>Curso</th>
             <th>Ações</th>
         </tr>
 
@@ -75,6 +87,7 @@
             <td>{{ gafanhoto.peso }}</td>
             <td>{{ gafanhoto.altura }}</td>
             <td>{{ gafanhoto.nacionalidade }}</td>
+            <td>{{ gafanhoto.nome_curso or 'Sem curso' }}</td>
             <td>
                 <a href="/gafanhotos/editar/{{ gafanhoto.id }}">Editar</a>
 
