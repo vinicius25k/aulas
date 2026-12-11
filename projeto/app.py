@@ -15,7 +15,13 @@ def cursos():
     conexao = conectar(senha)
     cursor = conexao.cursor(dictionary=True)
 
-    cursor.execute("SELECT * FROM cursos")
+    cursor.execute("""
+        SELECT cursos.*, COUNT(gafanhotos.id) AS total_alunos
+        FROM cursos
+        LEFT JOIN gafanhotos
+        ON cursos.idcurso = gafanhotos.curso
+        GROUP BY cursos.idcurso
+    """)
     registros = cursor.fetchall()
 
     cursor.close()
